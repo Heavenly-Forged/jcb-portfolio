@@ -1,0 +1,535 @@
+/* =========================================================
+   1. CSS Variables (Color & Ink System)
+   ========================================================= */
+:root {
+  --bg-paper: #F7F6F2;      /* Warm off-white sketch paper */
+  --bg-surface: #FFFFFF;    /* Crisp white surface for cards */
+  --ink-primary: #181818;   /* Charcoal-black ink */
+  --ink-muted: #555555;     /* Secondary gray text */
+  --border-width: 1.5px;
+  --shadow-offset: 4px;
+}
+
+/* Dark Mode Palette (Toggled by js/main.js via data-theme="dark") */
+[data-theme="dark"] {
+  --bg-paper: #141414;
+  --bg-surface: #1E1E1E;
+  --ink-primary: #F2F0EA;
+  --ink-muted: #A6A6A6;
+}
+
+/* =========================================================
+   2. Reset & Base Styles
+   ========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* =========================================================
+   3. Layout Containers & Typography
+   ========================================================= */
+header nav,
+main section,
+footer {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+main section {
+  padding-block: 3.5rem;
+  border-top: var(--border-width) solid var(--ink-primary);
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+section h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 1.5rem;
+}
+
+/* =========================================================
+   4. Top Navigation Bar
+   ========================================================= */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-paper);
+  border-bottom: var(--border-width) solid var(--ink-primary);
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+}
+
+header nav > a {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  border: var(--border-width) solid var(--ink-primary);
+  padding: 0.2rem 0.6rem;
+}
+
+header nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+header nav ul a {
+  font-weight: 500;
+}
+
+header nav ul a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* =========================================================
+   5. Tactile Ink Buttons & Action Links
+   ========================================================= */
+button,
+main menu a,
+#contact address a,
+#projects-grid article > p > a {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: var(--border-width) solid var(--ink-primary);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
+  padding: 0.55rem 1.05rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+button:hover,
+main menu a:hover,
+#contact address a:hover,
+#projects-grid article > p > a:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink-primary);
+}
+
+button:active,
+main menu a:active,
+#contact address a:active,
+#projects-grid article > p > a:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink-primary);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
+}
+
+/* =========================================================
+   6. Hero Section
+   ========================================================= */
+#hero {
+  border-top: none;
+  padding-block: 3rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+#hero h1 {
+  font-size: clamp(2rem, 5vw, 3.1rem);
+}
+
+#hero hgroup p {
+  color: var(--ink-muted);
+  font-weight: 500;
+  margin-top: 0.35rem;
+}
+
+#hero > p {
+  max-width: 52ch;
+}
+
+#hero menu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+#hero figure {
+  border: var(--border-width) solid var(--ink-primary);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
+  background-color: var(--bg-surface);
+  padding: 0.65rem;
+  max-width: 300px;
+  justify-self: center;
+}
+
+#hero img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  /* Remove or adjust filter below if you want full natural color */
+  filter: grayscale(100%) contrast(1.06);
+}
+
+@media (min-width: 768px) {
+  #hero {
+    grid-template-columns: 1.35fr 0.65fr;
+    column-gap: 2.5rem;
+    row-gap: 1rem;
+    padding-block: 4.25rem;
+  }
+
+  #hero hgroup,
+  #hero > p,
+  #hero menu {
+    grid-column: 1;
+  }
+
+  #hero figure {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    justify-self: end;
+    align-self: center;
+  }
+}
+
+/* =========================================================
+   7. About Section
+   ========================================================= */
+#about > p {
+  max-width: 65ch;
+}
+
+/* =========================================================
+   8. Projects Filter & Cards Grid
+   ========================================================= */
+#projects fieldset {
+  border: var(--border-width) solid var(--ink-primary);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+#projects legend {
+  padding-inline: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+#projects fieldset button.is-active {
+  background-color: var(--ink-primary);
+  color: var(--bg-paper);
+}
+
+#projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@media (min-width: 680px) {
+  #projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  #projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+#projects-grid article {
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--ink-primary);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+#projects-grid article.is-hidden {
+  display: none;
+}
+
+.card-preview {
+  margin: 0;
+}
+
+.card-preview .open-gallery {
+  all: unset;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: var(--border-width) solid var(--ink-primary);
+  background-color: var(--bg-paper);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.card-preview .open-gallery:hover img {
+  transform: scale(1.02);
+}
+
+.card-preview figcaption {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: 0.3rem;
+}
+
+#projects-grid article h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.35rem;
+}
+
+#projects-grid article > div > p {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+#projects-grid article ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+#projects-grid article li {
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--ink-primary);
+  padding: 0.15rem 0.45rem;
+  background-color: var(--bg-paper);
+}
+
+#projects-grid article > p:last-child {
+  margin-top: auto;
+}
+
+#projects-grid article > p > a {
+  padding: 0.42rem 0.85rem;
+  font-size: 0.88rem;
+  box-shadow: 3px 3px 0 var(--ink-primary);
+}
+
+#projects-grid article > p > a:hover {
+  box-shadow: 1px 1px 0 var(--ink-primary);
+}
+
+/* =========================================================
+   9. Project Gallery Modal (<dialog>)
+   ========================================================= */
+dialog#project-gallery {
+  margin: auto;
+  width: min(92vw, 760px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: var(--border-width) solid var(--ink-primary);
+  box-shadow: 6px 6px 0 var(--ink-primary);
+  padding: 1.25rem;
+}
+
+dialog#project-gallery::backdrop {
+  background-color: rgba(24, 24, 24, 0.65);
+}
+
+.gallery-header,
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.gallery-stage {
+  margin-block: 1rem;
+  border: var(--border-width) solid var(--ink-primary);
+  background-color: var(--bg-paper);
+  padding: 0.65rem;
+}
+
+.gallery-stage img {
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.gallery-stage figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+#gallery-counter {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* =========================================================
+   10. Experience, Skills, Contact & Footer
+   ========================================================= */
+#experience {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+#experience > h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+#experience article,
+#experience aside {
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--ink-primary);
+  padding: 1.35rem;
+}
+
+#experience h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+#experience article > p:first-of-type {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.75rem;
+}
+
+#experience aside ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+#experience aside li {
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid var(--ink-primary);
+  padding: 0.25rem 0.6rem;
+  background-color: var(--bg-paper);
+}
+
+@media (min-width: 768px) {
+  #experience {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #experience aside {
+    grid-column: 1 / -1;
+  }
+}
+
+#contact address {
+  font-style: normal;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+footer {
+  border-top: var(--border-width) solid var(--ink-primary);
+  padding-block: 1.75rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* =========================================================
+   11. Mobile Responsiveness Adjustments
+   ========================================================= */
+@media (max-width: 600px) {
+  header nav {
+    flex-wrap: wrap;
+    padding-block: 0.65rem;
+    gap: 0.5rem 0.75rem;
+  }
+
+  header nav ul {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  #theme-toggle {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  button,
+  main menu a,
+  #contact address a,
+  #projects-grid article > p > a {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.88rem;
+  }
+}
