@@ -2,15 +2,14 @@
    1. CSS Variables (Color & Ink System)
    ========================================================= */
 :root {
-  --bg-paper: #F7F6F2;      /* Warm off-white sketch paper */
-  --bg-surface: #FFFFFF;    /* Crisp white surface for cards */
-  --ink-primary: #181818;   /* Charcoal-black ink */
-  --ink-muted: #555555;     /* Secondary gray text */
+  --bg-paper: #F7F6F2;
+  --bg-surface: #FFFFFF;
+  --ink-primary: #181818;
+  --ink-muted: #555555;
   --border-width: 1.5px;
   --shadow-offset: 4px;
 }
 
-/* Dark Mode Palette (Toggled by js/main.js via data-theme="dark") */
 [data-theme="dark"] {
   --bg-paper: #141414;
   --bg-surface: #1E1E1E;
@@ -30,6 +29,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -37,6 +37,7 @@ body {
   color: var(--ink-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.6;
+  overflow-x: clip;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -51,7 +52,7 @@ a {
 }
 
 section[id] {
-  scroll-margin-top: 76px;
+  scroll-margin-top: 84px;
 }
 
 /* =========================================================
@@ -96,7 +97,7 @@ header nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
   min-height: 64px;
 }
 
@@ -106,6 +107,7 @@ header nav > a {
   font-size: 1.2rem;
   border: var(--border-width) solid var(--ink-primary);
   padding: 0.2rem 0.6rem;
+  flex-shrink: 0;
 }
 
 header nav ul {
@@ -123,13 +125,42 @@ header nav ul a:hover {
   text-underline-offset: 4px;
 }
 
+/* Mobile-only clickable avatar next to JCB. */
+.nav-avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-right: auto;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.nav-avatar-btn:hover,
+.nav-avatar-btn:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.nav-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: top;
+  border: var(--border-width) solid var(--ink-primary);
+}
+
 /* =========================================================
    5. Tactile Ink Buttons & Action Links
    ========================================================= */
 button,
 main menu a,
 #contact address a,
-#projects-grid article > p > a {
+#projects-grid article > p > a,
+dialog .gallery-controls a {
   display: inline-block;
   font-family: inherit;
   font-size: 0.92rem;
@@ -146,7 +177,8 @@ main menu a,
 button:hover,
 main menu a:hover,
 #contact address a:hover,
-#projects-grid article > p > a:hover {
+#projects-grid article > p > a:hover,
+dialog .gallery-controls a:hover {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 var(--ink-primary);
 }
@@ -154,7 +186,8 @@ main menu a:hover,
 button:active,
 main menu a:active,
 #contact address a:active,
-#projects-grid article > p > a:active {
+#projects-grid article > p > a:active,
+dialog .gallery-controls a:active {
   transform: translate(4px, 4px);
   box-shadow: 0 0 0 var(--ink-primary);
 }
@@ -171,15 +204,16 @@ button:disabled {
    ========================================================= */
 #hero {
   border-top: none;
-  padding-block: 3rem;
+  padding-block: 2.5rem;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
   align-items: center;
 }
 
 #hero h1 {
-  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-size: clamp(1.9rem, 5vw, 3.1rem);
+  overflow-wrap: anywhere;
 }
 
 #hero hgroup p {
@@ -196,24 +230,20 @@ button:disabled {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
+  gap: 0.75rem;
 }
 
+/* Mobile: hide big hero photo */
 #hero figure {
-  border: var(--border-width) solid var(--ink-primary);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
-  background-color: var(--bg-surface);
-  padding: 0.65rem;
-  max-width: 300px;
-  justify-self: center;
+  display: none;
 }
 
-#hero img {
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}
-
+/* Desktop: hide nav avatar, show big full-color hero photo */
 @media (min-width: 768px) {
+  .nav-avatar-btn {
+    display: none;
+  }
+
   #hero {
     grid-template-columns: 1.35fr 0.65fr;
     column-gap: 2.5rem;
@@ -227,21 +257,24 @@ button:disabled {
     grid-column: 1;
   }
 
-  @media (min-width: 768px) {
-  .nav-avatar {
-  display: inline-block;
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  object-fit: cover;
-  object-position: top;
-  border: var(--border-width) solid var(--ink-primary);
-  margin-right: auto;
-}
-
   #hero figure {
-  display: none;
- }
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / 4;
+    justify-self: end;
+    align-self: center;
+    border: var(--border-width) solid var(--ink-primary);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
+    background-color: var(--bg-surface);
+    padding: 0.65rem;
+    max-width: 300px;
+  }
+
+  #hero img {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: top;
+  }
 }
 
 /* =========================================================
@@ -277,7 +310,7 @@ button:disabled {
 
 #projects-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   align-items: stretch;
 }
@@ -381,9 +414,10 @@ button:disabled {
 }
 
 /* =========================================================
-   9. Project Gallery Modal (<dialog>)
+   9. Modals (<dialog>)
    ========================================================= */
-dialog#project-gallery {
+dialog#project-gallery,
+dialog#profile-modal {
   margin: auto;
   width: min(92vw, 760px);
   max-height: 90vh;
@@ -395,7 +429,11 @@ dialog#project-gallery {
   padding: 1.25rem;
 }
 
-dialog#project-gallery::backdrop {
+dialog#profile-modal {
+  width: min(92vw, 420px);
+}
+
+dialog::backdrop {
   background-color: rgba(24, 24, 24, 0.65);
 }
 
@@ -404,6 +442,7 @@ dialog#project-gallery::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.75rem;
 }
 
@@ -437,7 +476,7 @@ dialog#project-gallery::backdrop {
    ========================================================= */
 #experience {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -508,36 +547,40 @@ footer {
 }
 
 /* =========================================================
-   11. Mobile Responsiveness Adjustments
+   11. Mobile Header Adjustments
    ========================================================= */
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   header nav {
     flex-wrap: wrap;
-    padding-block: 0.65rem;
-    gap: 0.5rem 0.75rem;
+    padding-block: 0.6rem;
+    gap: 0.5rem;
+  }
+
+  header nav > a {
+    font-size: 1.05rem;
+    padding: 0.15rem 0.5rem;
+  }
+
+  #theme-toggle {
+    padding: 0.38rem 0.7rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
   }
 
   header nav ul {
     order: 3;
     width: 100%;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.4rem;
     font-size: 0.85rem;
-  }
-
-  #theme-toggle {
-    padding: 0.4rem 0.7rem;
-    font-size: 0.82rem;
-    white-space: nowrap;
-    flex-shrink: 0;
   }
 
   button,
   main menu a,
   #contact address a,
-  #projects-grid article > p > a {
-    padding: 0.5rem 0.9rem;
-    font-size: 0.88rem;
+  #projects-grid article > p > a,
+  dialog .gallery-controls a {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.86rem;
   }
-}
 }

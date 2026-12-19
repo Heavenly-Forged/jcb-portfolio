@@ -9,12 +9,12 @@ const PROJECTS = [
     repoUrl: "https://github.com/Heavenly-Forged",
     images: [
       {
-        src: "assets/images/sample-img.png",
+        src: "assets/images/syncin-1.png",
         alt: "SyncIn coordinator dashboard",
         caption: "Coordinator & adviser monitoring dashboard"
       },
       {
-        src: "assets/images/sample-img.png",
+        src: "assets/images/syncin-1.png",
         alt: "SyncIn QR document verification",
         caption: "QR-based document verification workflow"
       }
@@ -30,7 +30,7 @@ const PROJECTS = [
     repoUrl: "https://github.com/Heavenly-Forged",
     images: [
       {
-        src: "assets/images/sample-img.png",
+        src: "assets/images/dtrlog-1.png",
         alt: "DTRLog daily time entry view",
         caption: "Time-in/out logs and shift tracking"
       }
@@ -46,7 +46,7 @@ const PROJECTS = [
     repoUrl: "https://github.com/Heavenly-Forged",
     images: [
       {
-        src: "assets/images/sample-img.png",
+        src: "assets/images/carpeso-1.png",
         alt: "Carpeso catalog interface",
         caption: "Catalog and role-based access views"
       }
@@ -62,7 +62,7 @@ const PROJECTS = [
     repoUrl: "https://github.com/Heavenly-Forged",
     images: [
       {
-        src: "assets/images/sample-img.png",
+        src: "assets/images/bangsak-1.png",
         alt: "Bang-Sak arena gameplay",
         caption: "Multiplayer arena and grappling traversal"
       }
@@ -75,6 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProjects();
   initProjectFilters();
   initProjectGallery();
+  initMobileProfileModal();
   initCopyEmail();
 });
 
@@ -268,7 +269,27 @@ function initProjectGallery() {
   });
 }
 
-/* 5. Copy Email to Clipboard */
+/* 5. Mobile Avatar Profile Modal */
+function initMobileProfileModal() {
+  const openBtn = document.getElementById("mobile-avatar-btn");
+  const dialog = document.getElementById("profile-modal");
+  const closeBtn = document.getElementById("close-profile-modal");
+  const contactLink = document.getElementById("profile-contact-link");
+
+  if (!openBtn || !dialog) return;
+
+  openBtn.addEventListener("click", () => dialog.showModal());
+  closeBtn?.addEventListener("click", () => dialog.close());
+  contactLink?.addEventListener("click", () => dialog.close());
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+}
+
+/* 6. Copy Email to Clipboard */
 function initCopyEmail() {
   const copyBtn = document.getElementById("copy-email");
   const emailLink = document.getElementById("email-link");

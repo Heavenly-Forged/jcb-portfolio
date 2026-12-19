@@ -3,54 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jiro Beringuela | Software Developer</title>
+  <title>Jiro Beringuela | Software Developer &amp; IT Security Intern</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
   <!-- Top Navigation -->
   <header>
     <nav aria-label="Primary Navigation">
       <a href="#hero">JCB.</a>
-      <img src="assets/images/jcb-profile.png" alt="Jiro Beringuela" class="nav-avatar" width="32" height="32">
+      <button type="button" id="mobile-avatar-btn" class="nav-avatar-btn" aria-label="Open profile preview">
+        <img src="assets/images/profile.jpg" alt="Jiro Beringuela" class="nav-avatar" width="32" height="32">
+      </button>
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-
-      <button type="button" id="theme-toggle" aria-label="Toggle dark mode">
-        Dark Mode
-      </button>
+      <button type="button" id="theme-toggle" aria-label="Toggle dark mode">Dark Mode</button>
     </nav>
   </header>
 
   <!-- Main Page Content -->
   <main>
-
     <!-- Hero Section -->
     <section id="hero">
       <hgroup>
         <h1>Hi, I am Jiro Cordial Beringuela</h1>
-        <p>Aspiring Software Developer &amp; Network Engineer</p>
+        <p>Software Developer &amp; IT Security Intern</p>
       </hgroup>
 
       <p>
-        Fourth-year BSIT student building full-stack web applications, 
-        secure backend systems, and practical digital tools.
+        Fourth-year BSIT student at Quezon City University building full-stack web
+        applications, secure backend systems, and practical digital tools.
       </p>
 
       <menu>
         <li><a href="#projects">View Projects</a></li>
         <li><a href="https://github.com/Heavenly-Forged" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="assets/resume/Jiro_Beringuela_Resume.pdf" download="Jiro_Beringuela_Resume.pdf">Download Resume</a></li>
       </menu>
 
       <figure>
-        <img src="assets/images/jcb-profile.png" alt="Portrait of Jiro Beringuela" width="280" height="280">
+        <img src="assets/images/profile.jpg" alt="Jiro Cordial Beringuela portrait">
       </figure>
     </section>
 
@@ -58,9 +56,10 @@
     <section id="about">
       <h2>About</h2>
       <p>
-        I'm Jiro C. Beringuela, a BSIT student and IT Security Intern focused on full-stack web development, system reliability, 
-        and practical security. I build clean, responsive web applications with Python, React, Spring Boot, and PostgreSQL, and 
-        experiment with multiplayer game mechanics in Roblox Studio.
+        I'm Jiro C. Beringuela, a BSIT student (SBIT-4C) and IT Security Intern at
+        Philippine Spark Security Infoplant Corporation (PSSIC). I focus on clean,
+        maintainable architectures across Python, Java, React, PostgreSQL, and
+        cloud-deployed web tools.
       </p>
     </section>
 
@@ -75,7 +74,6 @@
         <button type="button" data-filter="systems">Systems &amp; Games</button>
       </fieldset>
 
-      <!-- Rendered dynamically from PROJECTS array in js/main.js -->
       <div id="projects-grid" role="list"></div>
     </section>
 
@@ -84,42 +82,32 @@
       <h2>Experience &amp; Skills</h2>
 
       <article>
-        <h3>IT Security Intern</h3>
-        <p>Philippine Spark Security Infoplant Corporation &bull; <time datetime="2026-09">Sept 2026</time> &ndash; November 2026</p>
+        <h3>IT Security Intern — PSSIC (NPO Identity Cards Center)</h3>
+        <p>Diliman, Quezon City · 2026</p>
         <p>
-          Configured Windows Server 2019 and IIS environments, audited IT hardware assets, 
-          performed server diagnostics, and co-authored PCI DSS v4.0.1 security documentation.
+          Supported hardware diagnostics, Windows Server 2019 IIS setup, QR asset
+          reconciliation, and PCI DSS v4.0.1 security documentation.
         </p>
       </article>
 
       <article>
-        <h3>Project Manager &amp; Backend Developer</h3>
-        <p>SyncIn Capstone Team &bull; <time datetime="2026">2026</time></p>
+        <h3>Project Manager &amp; Backend Developer — SyncIn Capstone</h3>
+        <p>Quezon City University · 2026</p>
         <p>
-          Led a 13-member development team, designed relational database schemas, 
-          and built RESTful APIs with QR-based document verification workflows.
+          Led a 14-member BSIT capstone team building a web-based OJT placement,
+          monitoring, and QR document verification system.
         </p>
       </article>
 
-      <aside aria-label="Technical Skills">
-        <h3>Technical Stack</h3>
-        <h3>Software Development</h3>
+      <aside>
+        <h3>Core Stack</h3>
         <ul>
-          <li>Python &amp; FastAPI</li>
-          <li>Java &amp; Spring Boot</li>
-          <li>HTML, CSS &amp; JavaScript</li>
+          <li>HTML / CSS / JS</li>
+          <li>Python / FastAPI</li>
+          <li>Java / Spring Boot</li>
           <li>React</li>
-          <li>PostgreSQL &amp; SQL</li>
-          <li>Git &amp; GitHub</li>
-        </ul>
-        <br>
-        <h3>Networking</h3>
-        <ul>
-          <li>Structured Cabling & Physical Layer</li>
-          <li>Network Troubleshooting & Diagnostics</li>
-          <li>Networking Standards, Topologies & Architecture</li>
-          <li>IP Addressing, Routing & Fundamentals</li>
-          <li>Firewall Configuration</li>
+          <li>PostgreSQL</li>
+          <li>Git &amp; Vercel</li>
         </ul>
       </aside>
     </section>
@@ -127,41 +115,54 @@
     <!-- Contact Section -->
     <section id="contact">
       <h2>Contact</h2>
-      <p>Interested in collaborating or discussing software development? Reach out anytime.</p>
+      <p>Open to software engineering, backend, and IT security opportunities.</p>
       <address>
-        <a href="mailto:jcberinguela07@gmail.com" id="email-link">jcberinguela07@gmail.com</a>
+        <a id="email-link" href="mailto:jiro.beringuela@example.com">jiro.beringuela@example.com</a>
         <button type="button" id="copy-email">Copy Email</button>
+        <a href="assets/resume/Jiro_Beringuela_Resume.pdf" download="Jiro_Beringuela_Resume.pdf">Download Resume</a>
       </address>
     </section>
-
   </main>
-  
+
   <!-- Project Image Gallery Modal -->
-    <dialog id="project-gallery" aria-labelledby="gallery-title">
-      <div class="gallery-header">
-        <h3 id="gallery-title">Project Gallery</h3>
-        <button type="button" id="close-gallery" aria-label="Close gallery">Close</button>
-      </div>
+  <dialog id="project-gallery" aria-labelledby="gallery-title">
+    <div class="gallery-header">
+      <h3 id="gallery-title">Project Gallery</h3>
+      <button type="button" id="close-gallery" aria-label="Close gallery">Close</button>
+    </div>
 
-      <figure class="gallery-stage">
-        <img id="gallery-image" src="" alt="">
-        <figcaption id="gallery-caption"></figcaption>
-      </figure>
+    <figure class="gallery-stage">
+      <img id="gallery-image" src="" alt="">
+      <figcaption id="gallery-caption"></figcaption>
+    </figure>
 
-      <div class="gallery-controls">
-        <button type="button" id="prev-image">Prev</button>
-        <span id="gallery-counter">1 / 1</span>
-        <button type="button" id="next-image">Next</button>
-      </div>
-    </dialog>
+    <div class="gallery-controls">
+      <button type="button" id="prev-image">Prev</button>
+      <span id="gallery-counter">1 / 1</span>
+      <button type="button" id="next-image">Next</button>
+    </div>
+  </dialog>
 
-  <!-- Footer -->
+  <!-- Mobile Avatar Profile Modal -->
+  <dialog id="profile-modal" aria-labelledby="profile-modal-title">
+    <div class="gallery-header">
+      <h3 id="profile-modal-title">Jiro Cordial Beringuela</h3>
+      <button type="button" id="close-profile-modal" aria-label="Close profile preview">Close</button>
+    </div>
+    <figure class="gallery-stage">
+      <img src="assets/images/profile.jpg" alt="Jiro Cordial Beringuela portrait">
+      <figcaption>Software Developer &amp; IT Security Intern · Quezon City</figcaption>
+    </figure>
+    <div class="gallery-controls">
+      <a href="assets/resume/Jiro_Beringuela_Resume.pdf" download="Jiro_Beringuela_Resume.pdf">Download Resume</a>
+      <a href="#contact" id="profile-contact-link">Contact</a>
+    </div>
+  </dialog>
+
   <footer>
-    <p>&copy; <time datetime="2026">2026</time> Jiro Cordial Beringuela. Built with only HTML, CSS, and JavaScript.</p>
+    <p>&copy; <time datetime="2026">2026</time> Jiro Cordial Beringuela. Built with HTML, CSS, and JavaScript.</p>
   </footer>
 
   <script src="js/main.js"></script>
-</body>
-</html>
 </body>
 </html>
