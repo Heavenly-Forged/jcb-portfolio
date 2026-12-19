@@ -211,8 +211,6 @@ button:disabled {
 #hero img {
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  /* Remove or adjust filter below if you want full natural color */
-  filter: grayscale(100%) contrast(1.06);
 }
 
 @media (min-width: 768px) {
@@ -229,12 +227,21 @@ button:disabled {
     grid-column: 1;
   }
 
+  @media (min-width: 768px) {
+  .nav-avatar {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: top;
+  border: var(--border-width) solid var(--ink-primary);
+  margin-right: auto;
+}
+
   #hero figure {
-    grid-column: 2;
-    grid-row: 1 / 4;
-    justify-self: end;
-    align-self: center;
-  }
+  display: none;
+ }
 }
 
 /* =========================================================
@@ -532,4 +539,5 @@ footer {
     padding: 0.5rem 0.9rem;
     font-size: 0.88rem;
   }
+}
 }
