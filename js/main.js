@@ -42,33 +42,33 @@ const PROJECTS = [
       {
         src: "assets/images/dtrlog-profile.png",
         alt: "DTRLog daily time entry view",
-        caption: "Time-in/out logs and shift tracking"
+        caption: "Set your shift schedule and grace period rules for accurate time tracking"
       },
       {
         src: "assets/images/dtrlog-schedule.png",
         alt: "DTRLog daily time entry view",
-        caption: "Time-in/out logs and shift tracking"
+        caption: "Set your shift schedule and grace period rules for accurate time tracking"
       },
       {
         src: "assets/images/dtrlog-daily.png",
         alt: "DTRLog daily time entry view",
-        caption: "Time-in/out logs and shift tracking"
+        caption: "Set your daily logs"
       },
       {
         src: "assets/images/dtrlog-batch.png",
         alt: "DTRLog daily time entry view",
-        caption: "Time-in/out logs and shift tracking"
+        caption: "Set a week batch logs"
       },
       {
         src: "assets/images/dtrlog-print.png",
         alt: "DTRLog daily time entry view",
-        caption: "Time-in/out logs and shift tracking"
+        caption: "Print or save a pdf of your weekly logs"
       },
       {
         src: "assets/images/dtrlog-track-weekly.png",
         alt: "DTRLog daily time entry view",
-        caption: "Time-in/out logs and shift tracking"
-      },
+        caption: "Track your weekly logs"
+      }
     ]
   },
   {
@@ -82,6 +82,11 @@ const PROJECTS = [
     images: [
       {
         src: "assets/images/carpeso-1.png",
+        alt: "Carpeso catalog interface",
+        caption: "Catalog and role-based access views"
+      },
+      {
+        src: "assets/images/carpeso-2.png",
         alt: "Carpeso catalog interface",
         caption: "Catalog and role-based access views"
       }
@@ -100,6 +105,21 @@ const PROJECTS = [
         src: "assets/images/bangsak-1.png",
         alt: "Bang-Sak arena gameplay",
         caption: "Multiplayer arena and grappling traversal"
+      },
+      {
+        src: "assets/images/bangsak-2.png",
+        alt: "Bang-Sak arena gameplay",
+        caption: "Pick a map and play with friends"
+      },
+      {
+        src: "assets/images/bangsak-3.png",
+        alt: "Bang-Sak arena gameplay",
+        caption: "Be the Taya (Barangay Map)"
+      },
+      {
+        src: "assets/images/bangsak-4.png",
+        alt: "Bang-Sak arena gameplay",
+        caption: "Be a Hider that will Sak (saksak) the Taya (Neon Map)"
       }
     ]
   }
