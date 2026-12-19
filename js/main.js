@@ -30,10 +30,45 @@ const PROJECTS = [
     repoUrl: "https://github.com/Heavenly-Forged",
     images: [
       {
-        src: "assets/images/dtrlog-1.png",
+        src: "assets/images/dtrlog-login.png",
+        alt: "DTRLog daily time entry view",
+        caption: "Login with your Google account and track your time-in/out"
+      },
+      {
+        src: "assets/images/dtrlog-dashboard.png",
         alt: "DTRLog daily time entry view",
         caption: "Time-in/out logs and shift tracking"
-      }
+      },
+      {
+        src: "assets/images/dtrlog-profile.png",
+        alt: "DTRLog daily time entry view",
+        caption: "Time-in/out logs and shift tracking"
+      },
+      {
+        src: "assets/images/dtrlog-schedule.png",
+        alt: "DTRLog daily time entry view",
+        caption: "Time-in/out logs and shift tracking"
+      },
+      {
+        src: "assets/images/dtrlog-daily.png",
+        alt: "DTRLog daily time entry view",
+        caption: "Time-in/out logs and shift tracking"
+      },
+      {
+        src: "assets/images/dtrlog-batch.png",
+        alt: "DTRLog daily time entry view",
+        caption: "Time-in/out logs and shift tracking"
+      },
+      {
+        src: "assets/images/dtrlog-print.png",
+        alt: "DTRLog daily time entry view",
+        caption: "Time-in/out logs and shift tracking"
+      },
+      {
+        src: "assets/images/dtrlog-track-weekly.png",
+        alt: "DTRLog daily time entry view",
+        caption: "Time-in/out logs and shift tracking"
+      },
     ]
   },
   {
