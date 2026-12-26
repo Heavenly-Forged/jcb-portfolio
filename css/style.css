@@ -8,6 +8,8 @@
   --ink-muted: #555555;
   --border-width: 1.5px;
   --shadow-offset: 4px;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+  color-scheme: light;
 }
 
 [data-theme="dark"] {
@@ -15,6 +17,7 @@
   --bg-surface: #1E1E1E;
   --ink-primary: #F2F0EA;
   --ink-muted: #A6A6A6;
+  color-scheme: dark;
 }
 
 /* =========================================================
@@ -43,6 +46,7 @@ body {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -78,7 +82,7 @@ h1, h2, h3 {
 }
 
 section h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.6rem, 3.4vw, 2.25rem);
   margin-bottom: 1.5rem;
 }
 
@@ -120,7 +124,8 @@ header nav ul a {
   font-weight: 500;
 }
 
-header nav ul a:hover {
+header nav ul a:hover,
+header nav ul a[aria-current] {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -199,6 +204,30 @@ button:disabled {
   box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
 }
 
+main menu a.is-primary {
+  background-color: var(--ink-primary);
+  color: var(--bg-paper);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink-primary);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  background-color: var(--ink-primary);
+  color: var(--bg-paper);
+  padding: 0.5rem 1rem;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
 /* =========================================================
    6. Hero Section
    ========================================================= */
@@ -212,18 +241,21 @@ button:disabled {
 }
 
 #hero h1 {
-  font-size: clamp(1.9rem, 5vw, 3.1rem);
+  font-size: clamp(2.1rem, 5.4vw, 3.75rem);
   overflow-wrap: anywhere;
 }
 
 #hero hgroup p {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+  font-weight: 600;
   color: var(--ink-muted);
-  font-weight: 500;
-  margin-top: 0.35rem;
+  margin-top: 0.5rem;
 }
 
 #hero > p {
   max-width: 52ch;
+  font-size: 1.08rem;
 }
 
 #hero menu {
@@ -245,9 +277,9 @@ button:disabled {
   }
 
   #hero {
-    grid-template-columns: 1.35fr 0.65fr;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
     column-gap: 2.5rem;
-    row-gap: 1rem;
+    row-gap: 1.5rem;
     padding-block: 4.25rem;
   }
 
@@ -267,7 +299,7 @@ button:disabled {
     box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
     background-color: var(--bg-surface);
     padding: 0.65rem;
-    max-width: 300px;
+    max-width: 340px;
   }
 
   #hero img {
@@ -280,8 +312,228 @@ button:disabled {
 /* =========================================================
    7. About Section
    ========================================================= */
-#about > p {
-  max-width: 65ch;
+.about-text {
+  max-width: 62ch;
+}
+
+.about-text p + p {
+  margin-top: 1rem;
+}
+
+.fact-list {
+  margin-top: 1.75rem;
+}
+
+.fact-list > div {
+  border-top: 1px solid var(--ink-primary);
+  padding-block: 0.7rem;
+}
+
+dt {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+dd {
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  #about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    column-gap: 3.5rem;
+  }
+
+  #about h2 {
+    grid-column: 1 / -1;
+  }
+
+  .fact-list {
+    margin-top: 0;
+  }
+}
+
+/* =========================================================
+   7b. Network Section & Subnet Calculator
+   ========================================================= */
+.skill-table,
+#subnet-calc,
+.cert-grid {
+  border: var(--border-width) solid var(--ink-primary);
+  background-color: var(--bg-surface);
+}
+
+.skill-table article,
+.cert-grid article {
+  padding: 1.35rem;
+}
+
+.skill-table article + article,
+.cert-grid article + article {
+  border-top: var(--border-width) solid var(--ink-primary);
+}
+
+.skill-table h3,
+.calc-head h3,
+.timeline h3,
+.cert-grid h3 {
+  font-size: 1.2rem;
+}
+
+.skill-table ul {
+  list-style: none;
+  margin-top: 0.7rem;
+}
+
+.skill-table li {
+  padding-block: 0.3rem;
+}
+
+#subnet-calc {
+  margin-top: 1.75rem;
+  padding: 1.35rem;
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
+}
+
+.calc-head p {
+  color: var(--ink-muted);
+}
+
+.calc-inputs {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.calc-inputs label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.calc-inputs input {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin-top: 0.35rem;
+}
+
+#calc-ip {
+  font: 600 1.05rem var(--font-mono);
+  color: var(--ink-primary);
+  background-color: var(--bg-paper);
+  border: var(--border-width) solid var(--ink-primary);
+  border-radius: 0;
+  padding-inline: 0.8rem;
+}
+
+#calc-prefix {
+  accent-color: var(--ink-primary);
+  cursor: pointer;
+}
+
+#calc-prefix-value {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  margin-left: 0.35rem;
+}
+
+#calc-error {
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 1.5em;
+  margin-block: 0.35rem;
+}
+
+#calc-bits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+#calc-bits > div {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  border: 1px solid var(--ink-primary);
+}
+
+.bit {
+  font: 600 0.85rem/2.1rem var(--font-mono);
+  height: 2.1rem;
+  text-align: center;
+  background-color: var(--bg-paper);
+}
+
+.bit.is-network {
+  background-color: var(--ink-primary);
+  color: var(--bg-paper);
+}
+
+.calc-legend {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.calc-legend .bit {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1px solid var(--ink-primary);
+  vertical-align: -0.1em;
+}
+
+#calc-results {
+  display: grid;
+  column-gap: 2rem;
+  margin-top: 1.25rem;
+}
+
+#calc-results > div {
+  border-top: 1px solid var(--ink-primary);
+  padding-block: 0.6rem;
+}
+
+#calc-results dd {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .skill-table {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-table article + article,
+  .cert-grid article + article {
+    border-top: none;
+    border-left: var(--border-width) solid var(--ink-primary);
+  }
+
+  #subnet-calc {
+    padding: 1.75rem;
+  }
+
+  .calc-inputs {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 2rem;
+  }
+
+  #calc-bits {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #calc-results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* =========================================================
@@ -337,6 +589,34 @@ button:disabled {
   gap: 0.85rem;
 }
 
+/* The newest project spans two columns, so five cards fill the grid evenly. */
+@media (min-width: 680px) {
+  #projects-grid article.is-featured {
+    grid-column: span 2;
+  }
+
+  #projects-grid article.is-featured .open-gallery {
+    aspect-ratio: 16 / 7.4;
+  }
+}
+
+.status {
+  margin-left: 0.35rem;
+  display: inline-block;
+  vertical-align: middle;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  background-color: var(--ink-primary);
+  color: var(--bg-paper);
+  padding: 0.15rem 0.5rem;
+}
+
+.section-intro {
+  max-width: 65ch;
+  margin-bottom: 1.5rem;
+}
+
 #projects-grid article.is-hidden {
   display: none;
 }
@@ -354,6 +634,11 @@ button:disabled {
   background-color: var(--bg-paper);
   overflow: hidden;
   cursor: pointer;
+}
+
+.card-preview .open-gallery:focus-visible {
+  outline: 3px solid var(--ink-primary);
+  outline-offset: 3px;
 }
 
 .card-preview img {
@@ -400,6 +685,9 @@ button:disabled {
 }
 
 #projects-grid article > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: auto;
 }
 
@@ -472,60 +760,51 @@ dialog::backdrop {
 }
 
 /* =========================================================
-   10. Experience, Skills, Contact & Footer
+   10. Experience, Certifications, Contact & Footer
    ========================================================= */
-#experience {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
+.timeline article {
+  border-top: 1px solid var(--ink-primary);
+  padding-block: 1.35rem;
 }
 
-#experience > h2 {
-  grid-column: 1 / -1;
-  margin-bottom: 0;
+.timeline article:first-child {
+  border-top: none;
+  padding-top: 0;
 }
 
-#experience article,
-#experience aside {
-  background-color: var(--bg-surface);
-  border: var(--border-width) solid var(--ink-primary);
-  padding: 1.35rem;
+.when {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
 }
 
-#experience h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.3rem;
-}
-
-#experience article > p:first-of-type {
-  font-size: 0.88rem;
+.where {
   color: var(--ink-muted);
-  margin-bottom: 0.75rem;
+  font-size: 0.92rem;
+  margin-top: 0.2rem;
 }
 
-#experience aside ul {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.6rem;
+.timeline ul {
+  padding-left: 1.15rem;
+  margin-top: 0.75rem;
+  max-width: 68ch;
 }
 
-#experience aside li {
-  font-size: 0.85rem;
-  font-weight: 500;
-  border: 1px solid var(--ink-primary);
-  padding: 0.25rem 0.6rem;
-  background-color: var(--bg-paper);
+.timeline li + li {
+  margin-top: 0.4rem;
+}
+
+.cert-grid {
+  margin-top: 0.75rem;
+}
+
+.cert-grid p:last-child {
+  margin-top: 0.7rem;
 }
 
 @media (min-width: 768px) {
-  #experience {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  #experience aside {
-    grid-column: 1 / -1;
+  .timeline article {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
   }
 }
 
@@ -550,6 +829,11 @@ footer {
    11. Mobile Header Adjustments
    ========================================================= */
 @media (max-width: 767px) {
+  /* The mobile header is two rows tall. */
+  section[id] {
+    scroll-margin-top: 100px;
+  }
+
   header nav {
     flex-wrap: wrap;
     padding-block: 0.6rem;
@@ -582,5 +866,15 @@ footer {
   dialog .gallery-controls a {
     padding: 0.5rem 0.85rem;
     font-size: 0.86rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition: none !important;
   }
 }

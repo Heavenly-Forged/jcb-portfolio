@@ -1,5 +1,57 @@
 const PROJECTS = [
   {
+    id: "bente-uno",
+    title: "BENTE UNO",
+    category: "games",
+    featured: true,
+    status: "In development",
+    description:
+      "A 21-player Roblox tag game based on the Filipino street game. One Taya chases 20 Runners, and everyone caught joins the hunt. It has five maps with voting, and the server decides every catch so clients can't cheat a tag.",
+    tech: ["Luau", "Roblox Studio", "Server-authoritative"],
+    images: [
+      {
+        src: "assets/images/bente-uno-1.jpg",
+        alt: "Two billboards in the BENTE UNO lobby, one reading 1 Taya, 20 Runners, one chaotic game",
+        caption: "Lobby billboards: 1 Taya, 20 Runners"
+      },
+      {
+        src: "assets/images/bente-uno-2.jpg",
+        alt: "BENTE UNO lobby plaza with fiesta banners",
+        caption: "Fiesta-style lobby plaza"
+      },
+      {
+        src: "assets/images/bente-uno-3.jpg",
+        alt: "Aerial view of the Barangay map",
+        caption: "Barangay: eskinitas, sari-sari stores, and a basketball court"
+      },
+      {
+        src: "assets/images/bente-uno-4.jpg",
+        alt: "Aerial view of the School map",
+        caption: "School: classrooms, hallways, and a covered court"
+      },
+      {
+        src: "assets/images/bente-uno-5.jpg",
+        alt: "Aerial view of the Subdivision map",
+        caption: "Subdivision: houses, gardens, and shortcuts between fences"
+      },
+      {
+        src: "assets/images/bente-uno-6.jpg",
+        alt: "Aerial view of the Perya map with a Ferris wheel and hedge maze",
+        caption: "Perya: rides, booths, and a hedge maze"
+      },
+      {
+        src: "assets/images/bente-uno-7.jpg",
+        alt: "Aerial view of the Construction Site map with a crane",
+        caption: "Construction Site: scaffolds, ramps, and unfinished floors"
+      },
+      {
+        src: "assets/images/bente-uno-8.jpg",
+        alt: "BENTE UNO in-game shop window with sample data",
+        caption: "Tindahan, the cosmetics shop (sample data)"
+      }
+    ]
+  },
+  {
     id: "syncin",
     title: "SyncIn",
     category: "web",
@@ -10,13 +62,8 @@ const PROJECTS = [
     images: [
       {
         src: "assets/images/syncin-1.png",
-        alt: "SyncIn coordinator dashboard",
-        caption: "Coordinator & adviser monitoring dashboard"
-      },
-      {
-        src: "assets/images/syncin-1.png",
-        alt: "SyncIn QR document verification",
-        caption: "QR-based document verification workflow"
+        alt: "SyncIn student dashboard",
+        caption: "Student dashboard with OJT status, hours, and next steps"
       }
     ]
   },
@@ -27,46 +74,47 @@ const PROJECTS = [
     description:
       "Daily time record web tracker supporting compressed shift schedules, grace-period rules, weekly archiving, and PDF export.",
     tech: ["Python", "FastAPI", "Neon PostgreSQL"],
-    repoUrl: "https://github.com/Heavenly-Forged",
+    liveUrl: "https://dtrlog.onrender.com",
+    repoUrl: "https://github.com/Heavenly-Forged/DTRLog",
     images: [
       {
         src: "assets/images/dtrlog-login.png",
-        alt: "DTRLog daily time entry view",
+        alt: "DTRLog login page",
         caption: "Login with your Google account and track your time-in/out"
       },
       {
         src: "assets/images/dtrlog-dashboard.png",
-        alt: "DTRLog daily time entry view",
+        alt: "DTRLog dashboard with time-in and time-out logs",
         caption: "Time-in/out logs and shift tracking"
       },
       {
         src: "assets/images/dtrlog-profile.png",
-        alt: "DTRLog daily time entry view",
+        alt: "DTRLog profile settings",
         caption: "Set your shift schedule and grace period rules for accurate time tracking"
       },
       {
         src: "assets/images/dtrlog-schedule.png",
-        alt: "DTRLog daily time entry view",
+        alt: "DTRLog shift schedule settings",
         caption: "Set your shift schedule and grace period rules for accurate time tracking"
       },
       {
         src: "assets/images/dtrlog-daily.png",
-        alt: "DTRLog daily time entry view",
+        alt: "DTRLog daily log form",
         caption: "Set your daily logs"
       },
       {
         src: "assets/images/dtrlog-batch.png",
-        alt: "DTRLog daily time entry view",
+        alt: "DTRLog weekly batch log form",
         caption: "Set a week batch logs"
       },
       {
         src: "assets/images/dtrlog-print.png",
-        alt: "DTRLog daily time entry view",
+        alt: "DTRLog printable weekly report",
         caption: "Print or save a pdf of your weekly logs"
       },
       {
         src: "assets/images/dtrlog-track-weekly.png",
-        alt: "DTRLog daily time entry view",
+        alt: "DTRLog weekly log tracker",
         caption: "Track your weekly logs"
       }
     ]
@@ -78,24 +126,25 @@ const PROJECTS = [
     description:
       "Automotive e-commerce platform featuring role-based access control, JWT authentication, and inventory management.",
     tech: ["React", "Spring Boot", "PostgreSQL"],
+    liveUrl: "https://carpeso-automotive.vercel.app",
     repoUrl: "https://github.com/Heavenly-Forged",
     images: [
       {
         src: "assets/images/carpeso-1.png",
-        alt: "Carpeso catalog interface",
-        caption: "Catalog and role-based access views"
+        alt: "Carpeso sign-in page",
+        caption: "Sign-in page"
       },
       {
         src: "assets/images/carpeso-2.png",
-        alt: "Carpeso catalog interface",
-        caption: "Catalog and role-based access views"
+        alt: "Carpeso landing page with a featured vehicle",
+        caption: "Landing page with featured vehicles"
       }
     ]
   },
   {
     id: "bang-sak",
     title: "Bang-Sak",
-    category: "systems",
+    category: "games",
     description:
       "Multiplayer arena game inspired by traditional Filipino street games, built with custom combat mechanics, grappling traversal, and proximity alerts.",
     tech: ["Luau", "Roblox Studio", "Game Systems"],
@@ -127,6 +176,8 @@ const PROJECTS = [
 
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
+  initActiveNav();
+  initSubnetCalculator();
   renderProjects();
   initProjectFilters();
   initProjectGallery();
@@ -138,14 +189,11 @@ document.addEventListener("DOMContentLoaded", () => {
 function initThemeToggle() {
   const toggleBtn = document.getElementById("theme-toggle");
   const rootEl = document.documentElement;
-  const savedTheme = localStorage.getItem("portfolio-theme");
-
-  if (savedTheme === "dark") {
-    rootEl.setAttribute("data-theme", "dark");
-    if (toggleBtn) toggleBtn.textContent = "Light Mode";
-  }
 
   if (!toggleBtn) return;
+
+  // The saved theme itself is applied by the inline script in <head>.
+  if (rootEl.getAttribute("data-theme") === "dark") toggleBtn.textContent = "Light Mode";
 
   toggleBtn.addEventListener("click", () => {
     const isDark = rootEl.getAttribute("data-theme") === "dark";
@@ -174,6 +222,7 @@ function renderProjects() {
     article.setAttribute("role", "listitem");
     article.dataset.category = project.category;
     article.dataset.projectId = project.id;
+    if (project.featured) article.classList.add("is-featured");
 
     const firstImg = project.images?.[0];
     if (firstImg) {
@@ -187,6 +236,7 @@ function renderProjects() {
 
       const img = document.createElement("img");
       img.src = firstImg.src;
+      img.loading = "lazy";
       img.alt = firstImg.alt || `${project.title} preview`;
 
       const figcaption = document.createElement("figcaption");
@@ -204,6 +254,12 @@ function renderProjects() {
 
     const title = document.createElement("h3");
     title.textContent = project.title;
+    if (project.status) {
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = project.status;
+      title.append(" ", status);
+    }
 
     const desc = document.createElement("p");
     desc.textContent = project.description;
@@ -218,14 +274,22 @@ function renderProjects() {
     contentBox.append(title, desc, techList);
     article.appendChild(contentBox);
 
-    if (project.repoUrl) {
+    const links = [
+      ["Live Site", project.liveUrl],
+      ["Source Code", project.repoUrl]
+    ].filter(([, url]) => url);
+
+    if (links.length > 0) {
       const linkWrap = document.createElement("p");
-      const link = document.createElement("a");
-      link.href = project.repoUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Source Code";
-      linkWrap.appendChild(link);
+      links.forEach(([label, url]) => {
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = label;
+        link.setAttribute("aria-label", `${project.title}: ${label}`);
+        linkWrap.appendChild(link);
+      });
       article.appendChild(linkWrap);
     }
 
@@ -242,13 +306,16 @@ function initProjectFilters() {
 
   const defaultBtn = document.querySelector('#projects fieldset button[data-filter="all"]');
   if (defaultBtn) defaultBtn.classList.add("is-active");
+  filterButtons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn === defaultBtn)));
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const selectedCategory = button.dataset.filter;
 
-      filterButtons.forEach((btn) => btn.classList.remove("is-active"));
-      button.classList.add("is-active");
+      filterButtons.forEach((btn) => {
+        btn.classList.toggle("is-active", btn === button);
+        btn.setAttribute("aria-pressed", String(btn === button));
+      });
 
       projectCards.forEach((card) => {
         const cardCategory = card.dataset.category;
@@ -315,6 +382,11 @@ function initProjectGallery() {
     renderSlide();
   });
 
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") prevBtn?.click();
+    if (event.key === "ArrowRight") nextBtn?.click();
+  });
+
   closeBtn?.addEventListener("click", () => dialog.close());
 
   dialog.addEventListener("click", (event) => {
@@ -366,4 +438,113 @@ function initCopyEmail() {
       copyBtn.textContent = "Copy failed";
     }
   });
+}
+
+/* 7. Highlight the current section in the nav */
+function initActiveNav() {
+  const links = [...document.querySelectorAll("header nav ul a")];
+  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+
+  function update() {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    let current = sections.findLastIndex((s) => s.getBoundingClientRect().top <= window.innerHeight * 0.35);
+    if (atBottom) current = sections.length - 1;
+
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+}
+
+/* 8. Subnet Calculator */
+function parseIPv4(text) {
+  const parts = text.trim().split(".");
+  if (parts.length !== 4 || !parts.every((p) => /^\d{1,3}$/.test(p) && Number(p) <= 255)) return null;
+  return parts.reduce((acc, p) => acc * 256 + Number(p), 0);
+}
+
+function formatIPv4(value) {
+  return [24, 16, 8, 0].map((shift) => (value >>> shift) & 255).join(".");
+}
+
+function calculateSubnet(ip, prefix) {
+  // A shift by 32 is a no-op in JavaScript, so /0 needs its own case.
+  const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+  const wildcard = ~mask >>> 0;
+  const network = (ip & mask) >>> 0;
+  const last = (network | wildcard) >>> 0;
+  const result = {
+    network: `${formatIPv4(network)}/${prefix}`,
+    mask: formatIPv4(mask),
+    wildcard: formatIPv4(wildcard)
+  };
+
+  if (prefix === 32) {
+    return { ...result, broadcast: "None (single host)", range: formatIPv4(network), hosts: "1" };
+  }
+  if (prefix === 31) {
+    // RFC 3021: both addresses are usable on point-to-point links.
+    return {
+      ...result,
+      broadcast: "None (point-to-point)",
+      range: `${formatIPv4(network)} – ${formatIPv4(last)}`,
+      hosts: "2"
+    };
+  }
+  return {
+    ...result,
+    broadcast: formatIPv4(last),
+    range: `${formatIPv4(network + 1)} – ${formatIPv4(last - 1)}`,
+    hosts: (2 ** (32 - prefix) - 2).toLocaleString("en-US")
+  };
+}
+
+function initSubnetCalculator() {
+  const form = document.getElementById("subnet-calc");
+  if (!form) return;
+
+  const ipInput = document.getElementById("calc-ip");
+  const prefixInput = document.getElementById("calc-prefix");
+  const prefixValue = document.getElementById("calc-prefix-value");
+  const errorEl = document.getElementById("calc-error");
+  const bitsEl = document.getElementById("calc-bits");
+  const bits = [];
+
+  for (let octet = 0; octet < 4; octet++) {
+    const group = document.createElement("div");
+    for (let i = 0; i < 8; i++) {
+      const bit = document.createElement("span");
+      bit.className = "bit";
+      bits.push(bit);
+      group.appendChild(bit);
+    }
+    bitsEl.appendChild(group);
+  }
+
+  function update() {
+    const prefix = Number(prefixInput.value);
+    const ip = parseIPv4(ipInput.value);
+    prefixValue.textContent = `/${prefix}`;
+    prefixInput.setAttribute("aria-valuetext", `/${prefix}`);
+    ipInput.setAttribute("aria-invalid", String(ip === null));
+    errorEl.textContent = ip === null ? "Enter four numbers from 0 to 255, like 192.168.10.75." : "";
+
+    const result = ip === null ? {} : calculateSubnet(ip, prefix);
+    form.querySelectorAll("[data-out]").forEach((el) => {
+      el.textContent = result[el.dataset.out] ?? "–";
+    });
+    bits.forEach((bit, i) => {
+      bit.textContent = ip === null ? "" : (ip >>> (31 - i)) & 1;
+      bit.classList.toggle("is-network", i < prefix);
+    });
+  }
+
+  form.addEventListener("submit", (event) => event.preventDefault());
+  form.addEventListener("input", update);
+  update();
 }

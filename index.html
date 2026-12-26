@@ -3,119 +3,230 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jiro Beringuela | Software Developer &amp; IT Security Intern</title>
+  <title>Jiro Beringuela | Aspiring Network Engineer</title>
+  <meta name="description" content="Jiro Beringuela is a BSIT student in Quezon City pursuing network engineering, with hands-on experience in cabling, Windows Server, and security documentation, plus full-stack development.">
+  <meta property="og:title" content="Jiro Beringuela | Aspiring Network Engineer">
+  <meta property="og:description" content="Networking, IT infrastructure, and security, with software development as a bonus.">
+  <meta property="og:type" content="website">
+  <script>
+    // Apply the saved theme before first paint so dark mode does not flash white.
+    try {
+      if (localStorage.getItem("portfolio-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- Top Navigation -->
   <header>
     <nav aria-label="Primary Navigation">
       <a href="#hero">JCB.</a>
       <button type="button" id="mobile-avatar-btn" class="nav-avatar-btn" aria-label="Open profile preview">
-        <img src="assets/images/jcb-profile.png" alt="Jiro Beringuela" class="nav-avatar" width="32" height="32">
+        <img src="assets/images/jcb-profile.png" alt="" class="nav-avatar" width="32" height="32">
       </button>
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#network">Network</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button type="button" id="theme-toggle" aria-label="Toggle dark mode">Dark Mode</button>
+      <button type="button" id="theme-toggle">Dark Mode</button>
     </nav>
   </header>
 
   <!-- Main Page Content -->
-  <main>
+  <main id="main">
     <!-- Hero Section -->
     <section id="hero">
       <hgroup>
         <h1>Hi, I am Jiro Cordial Beringuela</h1>
-        <p>Software Developer &amp; IT Security Intern</p>
+        <p>Aspiring Network Engineer</p>
       </hgroup>
 
       <p>
-        Fourth-year BSIT student at Quezon City University building full-stack web
-        applications, secure backend systems, and practical digital tools.
+        Fourth-year BSIT student at Quezon City University. I work on the layer
+        everything else depends on: cabling, addressing, servers, and security.
+        I also build software.
       </p>
 
       <menu>
-        <li><a href="#projects">View Projects</a></li>
-        <li><a href="https://github.com/Heavenly-Forged" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="#network" class="is-primary">See Network Skills</a></li>
         <li><a href="assets/resume/Jiro_Beringuela_Resume.pdf" download="Jiro_Beringuela_Resume.pdf">Download Resume</a></li>
+        <li><a href="https://github.com/Heavenly-Forged" target="_blank" rel="noopener noreferrer">GitHub</a></li>
       </menu>
 
       <figure>
-        <img src="assets/images/jcb-profile.png" alt="Jiro Cordial Beringuela portrait">
+        <img src="assets/images/jcb-profile.png" alt="Jiro Cordial Beringuela portrait" width="1024" height="1024">
       </figure>
     </section>
 
     <!-- About Section -->
     <section id="about">
       <h2>About</h2>
-      <p>
-        I'm Jiro C. Beringuela, a BSIT student (SBIT-4C) and IT Security Intern at
-        Philippine Spark Security Infoplant Corporation (PSSIC). I focus on clean,
-        maintainable architectures across Python, Java, React, PostgreSQL, and
-        cloud-deployed web tools.
-      </p>
+      <div class="about-text">
+        <p>
+          I'm pursuing a career in network engineering. During my internship at
+          Philippine Spark Security Infoplant Corporation (PSSIC), I maintained
+          patch-panel cabling, diagnosed server hardware, configured Windows Server,
+          and wrote PCI DSS security documentation.
+        </p>
+        <p>
+          Software development is my bonus skill. Building and deploying web apps
+          taught me what applications need from the network and servers under them.
+        </p>
+      </div>
+      <dl class="fact-list">
+        <div><dt>Focus</dt><dd>Networking and IT infrastructure</dd></div>
+        <div><dt>Education</dt><dd>BS Information Technology, Quezon City University, expected 2027</dd></div>
+        <div><dt>Location</dt><dd>Quezon City, Metro Manila</dd></div>
+      </dl>
+    </section>
+
+    <!-- Network Section -->
+    <section id="network">
+      <h2>Network &amp; Infrastructure</h2>
+
+      <div class="skill-table">
+        <article>
+          <h3>Networking</h3>
+          <ul>
+            <li>IPv4 / IPv6 addressing</li>
+            <li>Subnetting</li>
+            <li>LAN and patch-panel cabling</li>
+            <li>Network troubleshooting</li>
+            <li>Cisco Packet Tracer</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Systems</h3>
+          <ul>
+            <li>Windows Server 2019</li>
+            <li>IIS configuration</li>
+            <li>RAID verification</li>
+            <li>Server hardware diagnostics</li>
+            <li>Linux</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Security</h3>
+          <ul>
+            <li>PCI DSS v4.0.1 documentation</li>
+            <li>Access control</li>
+            <li>Incident response</li>
+            <li>SIEM tools</li>
+            <li>Physical security</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Subnet calculator: logic lives in js/main.js -->
+      <form id="subnet-calc" novalidate>
+        <div class="calc-head">
+          <h3>Subnet calculator</h3>
+          <p>Enter an address and move the prefix to see how the network splits.</p>
+        </div>
+
+        <div class="calc-inputs">
+          <label for="calc-ip">IPv4 address
+            <input type="text" id="calc-ip" value="192.168.10.75" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="15" aria-describedby="calc-error">
+          </label>
+          <label for="calc-prefix"><span>Prefix length <output id="calc-prefix-value" for="calc-prefix">/26</output></span>
+            <input type="range" id="calc-prefix" min="0" max="32" value="26">
+          </label>
+        </div>
+        <p id="calc-error" role="alert"></p>
+
+        <div id="calc-bits" aria-hidden="true"></div>
+        <p class="calc-legend" aria-hidden="true">
+          <span><i class="bit is-network"></i> Network bits</span>
+          <span><i class="bit"></i> Host bits</span>
+        </p>
+
+        <dl id="calc-results">
+          <div><dt>Network</dt><dd data-out="network"></dd></div>
+          <div><dt>Subnet mask</dt><dd data-out="mask"></dd></div>
+          <div><dt>Wildcard mask</dt><dd data-out="wildcard"></dd></div>
+          <div><dt>Broadcast</dt><dd data-out="broadcast"></dd></div>
+          <div><dt>Usable range</dt><dd data-out="range"></dd></div>
+          <div><dt>Usable hosts</dt><dd data-out="hosts"></dd></div>
+        </dl>
+      </form>
+    </section>
+
+    <!-- Experience & Certifications Section -->
+    <section id="experience">
+      <h2>Experience &amp; Training</h2>
+
+      <div class="timeline">
+        <article>
+          <p class="when"><time datetime="2026-09">Sep</time> – <time datetime="2026-11">Nov 2026</time></p>
+          <div>
+            <h3>IT Security Intern</h3>
+            <p class="where">Philippine Spark Security Infoplant Corporation (PSSIC), NPO Identity Cards Center, Diliman, Quezon City</p>
+            <ul>
+              <li>Maintained structured patch-panel network cabling and reconciled physical IT assets through QR inventory tracking.</li>
+              <li>Ran server hardware diagnostics and RAID verification, and configured IIS on Windows Server 2019 for AFIS applications.</li>
+              <li>Wrote PCI DSS v4.0.1 documentation covering physical security, access control, and incident response.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article>
+          <p class="when">2026</p>
+          <div>
+            <h3>Project Manager &amp; Backend Developer, SyncIn Capstone</h3>
+            <p class="where">Quezon City University</p>
+            <ul>
+              <li>Led a 14-member BSIT team building a web-based OJT placement, monitoring, and QR document verification system.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="cert-grid">
+        <article>
+          <h3>Google Career Certificates</h3>
+          <p class="where">DTI Scholarship, 2026</p>
+          <p>IT Support, Cybersecurity, and Network Security. Covers Linux, SQL, SIEM tools, incident response, and network troubleshooting.</p>
+        </article>
+        <article>
+          <h3>Cisco Networking Academy</h3>
+          <p class="where">Networking Basics, Introduction to Cybersecurity</p>
+          <p>Covers IPv4 and IPv6 addressing, subnetting, and threat mitigation.</p>
+        </article>
+      </div>
     </section>
 
     <!-- Projects Section -->
     <section id="projects">
-      <h2>Projects</h2>
+      <h2>Bonus: Software &amp; Games</h2>
+      <p class="section-intro">
+        Outside networking, I build and ship software with Python, Java,
+        JavaScript, React, FastAPI, Spring Boot, PostgreSQL, and Luau.
+      </p>
 
       <fieldset>
         <legend>Filter projects by category</legend>
         <button type="button" data-filter="all">All</button>
         <button type="button" data-filter="web">Web Apps</button>
-        <button type="button" data-filter="systems">Systems &amp; Games</button>
+        <button type="button" data-filter="games">Games</button>
       </fieldset>
 
       <div id="projects-grid" role="list"></div>
     </section>
 
-    <!-- Experience & Skills Section -->
-    <section id="experience">
-      <h2>Experience &amp; Skills</h2>
-
-      <article>
-        <h3>IT Security Intern — PSSIC (NPO Identity Cards Center)</h3>
-        <p>Diliman, Quezon City · 2026</p>
-        <p>
-          Supported hardware diagnostics, Windows Server 2019 IIS setup, QR asset
-          reconciliation, and PCI DSS v4.0.1 security documentation.
-        </p>
-      </article>
-
-      <article>
-        <h3>Project Manager &amp; Backend Developer — SyncIn Capstone</h3>
-        <p>Quezon City University · 2026</p>
-        <p>
-          Led a 14-member BSIT capstone team building a web-based OJT placement,
-          monitoring, and QR document verification system.
-        </p>
-      </article>
-
-      <aside>
-        <h3>Core Stack</h3>
-        <ul>
-          <li>HTML / CSS / JS</li>
-          <li>Python / FastAPI</li>
-          <li>Java / Spring Boot</li>
-          <li>React</li>
-          <li>PostgreSQL</li>
-          <li>Git &amp; Vercel</li>
-        </ul>
-      </aside>
-    </section>
-
     <!-- Contact Section -->
     <section id="contact">
       <h2>Contact</h2>
-      <p>Open to software engineering, backend, and IT security opportunities.</p>
+      <p>Open to network engineering, IT infrastructure, and IT security opportunities. Happy to talk software too.</p>
       <address>
         <a id="email-link" href="mailto:jcberinguela07@gmail.com">jcberinguela07@gmail.com</a>
         <button type="button" id="copy-email">Copy Email</button>
@@ -132,13 +243,13 @@
     </div>
 
     <figure class="gallery-stage">
-      <img id="gallery-image" src="" alt="">
+      <img id="gallery-image" alt="">
       <figcaption id="gallery-caption"></figcaption>
     </figure>
 
     <div class="gallery-controls">
       <button type="button" id="prev-image">Prev</button>
-      <span id="gallery-counter">1 / 1</span>
+      <span id="gallery-counter" aria-live="polite">1 / 1</span>
       <button type="button" id="next-image">Next</button>
     </div>
   </dialog>
@@ -151,7 +262,7 @@
     </div>
     <figure class="gallery-stage">
       <img src="assets/images/jcb-profile.png" alt="Jiro Cordial Beringuela portrait">
-      <figcaption>Software Developer &amp; IT Security Intern · Quezon City</figcaption>
+      <figcaption>Aspiring Network Engineer, Quezon City</figcaption>
     </figure>
     <div class="gallery-controls">
       <a href="assets/resume/Jiro_Beringuela_Resume.pdf" download="Jiro_Beringuela_Resume.pdf">Download Resume</a>
