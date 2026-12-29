@@ -19,9 +19,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/ink/jiro-inked.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Displacement filters that give borders and rules a hand-inked wobble -->
+  <svg class="ink-filters" width="0" height="0" aria-hidden="true">
+    <filter id="ink" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="0.4"/></filter>
+    <filter id="ink-line" x="-1%" y="-150%" width="102%" height="400%"><feTurbulence type="fractalNoise" baseFrequency="0.016 0.02" numOctaves="1" seed="9"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="0.4"/></filter>
+  </svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Top Navigation -->
@@ -64,7 +71,18 @@
       </menu>
 
       <figure>
-        <img src="assets/images/jcb-profile.png" alt="Jiro Cordial Beringuela portrait" width="1024" height="1024">
+        <svg class="lamp" viewBox="0 0 160 150" aria-hidden="true">
+          <path class="lamp-glow" d="M22 116 L-60 420 H220 L138 116Z"/>
+          <path d="M80 -90C79 -40 81 10 80 40"/>
+          <path class="lamp-shade" d="M66 58C66 46 70 40 80 40s14 6 14 18c30 8 48 30 50 58-42 9-86 9-128 0 2-28 20-50 50-58Z"/>
+          <path d="M66 58c9 4 19 4 28 0M16 116c42 9 86 9 128 0M34 92c4-10 12-18 22-23M75 47v6M85 47v6"/>
+        </svg>
+        <button type="button" class="flip" aria-pressed="false" aria-label="Flip portrait to the inked version">
+          <span class="flip-card">
+            <img src="assets/images/jcb-profile.png" alt="Portrait of Jiro Cordial Beringuela" width="1024" height="1024">
+            <img src="assets/ink/jiro-inked.svg" alt="Ink drawing of Jiro Cordial Beringuela" width="1024" height="1024">
+          </span>
+        </button>
       </figure>
     </section>
 
@@ -101,7 +119,6 @@
             <li>IPv4 / IPv6 addressing</li>
             <li>Subnetting</li>
             <li>LAN and patch-panel cabling</li>
-            <li>Network troubleshooting</li>
             <li>Cisco Packet Tracer</li>
           </ul>
         </article>
@@ -112,7 +129,6 @@
             <li>IIS configuration</li>
             <li>RAID verification</li>
             <li>Server hardware diagnostics</li>
-            <li>Linux</li>
           </ul>
         </article>
         <article>
@@ -121,7 +137,6 @@
             <li>PCI DSS v4.0.1 documentation</li>
             <li>Access control</li>
             <li>Incident response</li>
-            <li>SIEM tools</li>
             <li>Physical security</li>
           </ul>
         </article>
@@ -193,14 +208,14 @@
 
       <div class="cert-grid">
         <article>
-          <h3>Google Career Certificates</h3>
-          <p class="where">DTI Scholarship, 2026</p>
-          <p>IT Support, Cybersecurity, and Network Security. Covers Linux, SQL, SIEM tools, incident response, and network troubleshooting.</p>
+          <h3>Networking Basics</h3>
+          <p class="where">Cisco Networking Academy</p>
+          <p>Covers IPv4 and IPv6 addressing and subnetting.</p>
         </article>
         <article>
-          <h3>Cisco Networking Academy</h3>
-          <p class="where">Networking Basics, Introduction to Cybersecurity</p>
-          <p>Covers IPv4 and IPv6 addressing, subnetting, and threat mitigation.</p>
+          <h3>Introduction to Cybersecurity</h3>
+          <p class="where">Cisco Networking Academy</p>
+          <p>Covers common threats and how to mitigate them.</p>
         </article>
       </div>
     </section>
@@ -232,6 +247,7 @@
         <button type="button" id="copy-email">Copy Email</button>
         <a href="assets/resume/Jiro_Beringuela_Resume.pdf" download="Jiro_Beringuela_Resume.pdf">Download Resume</a>
       </address>
+      <img class="plant" src="assets/ink/plant.svg" alt="" width="300" height="512">
     </section>
   </main>
 
@@ -261,14 +277,21 @@
       <button type="button" id="close-profile-modal" aria-label="Close profile preview">Close</button>
     </div>
     <figure class="gallery-stage">
-      <img src="assets/images/jcb-profile.png" alt="Jiro Cordial Beringuela portrait">
-      <figcaption>Aspiring Network Engineer, Quezon City</figcaption>
+      <button type="button" class="flip" aria-pressed="false" aria-label="Flip portrait to the inked version">
+          <span class="flip-card">
+            <img src="assets/images/jcb-profile.png" alt="Portrait of Jiro Cordial Beringuela" width="1024" height="1024">
+            <img src="assets/ink/jiro-inked.svg" alt="Ink drawing of Jiro Cordial Beringuela" width="1024" height="1024">
+          </span>
+        </button>
+      <figcaption>Aspiring Network Engineer, Quezon City. Tap the picture to flip it.</figcaption>
     </figure>
     <div class="gallery-controls">
       <a href="assets/resume/Jiro_Beringuela_Resume.pdf" download="Jiro_Beringuela_Resume.pdf">Download Resume</a>
       <a href="#contact" id="profile-contact-link">Contact</a>
     </div>
   </dialog>
+
+  <div class="floor" aria-hidden="true"></div>
 
   <footer>
     <p>&copy; <time datetime="2026">2026</time> Jiro Cordial Beringuela. Built with HTML, CSS, and JavaScript.</p>

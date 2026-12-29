@@ -4,50 +4,37 @@ const PROJECTS = [
     title: "BENTE UNO",
     category: "games",
     featured: true,
-    status: "In development",
+    status: "Live on Roblox",
     description:
-      "A 21-player Roblox tag game based on the Filipino street game. One Taya chases 20 Runners, and everyone caught joins the hunt. It has five maps with voting, and the server decides every catch so clients can't cheat a tag.",
+      "A 21-player tag game based on the Filipino street game. Players count to 21 to pick the Taya, then everyone caught joins the hunt. Pictured is the next update, still in testing: eight maps, dash, grapple, double jump, and bots that fill every match.",
     tech: ["Luau", "Roblox Studio", "Server-authoritative"],
+    liveUrl: "https://www.roblox.com/games/131998980009357",
+    liveLabel: "Play on Roblox",
     images: [
       {
         src: "assets/images/bente-uno-1.jpg",
-        alt: "Two billboards in the BENTE UNO lobby, one reading 1 Taya, 20 Runners, one chaotic game",
-        caption: "Lobby billboards: 1 Taya, 20 Runners"
+        alt: "Players standing in a numbered circle as the count reaches 21",
+        caption: "The count to 21 decides who is the Taya"
       },
       {
         src: "assets/images/bente-uno-2.jpg",
-        alt: "BENTE UNO lobby plaza with fiesta banners",
-        caption: "Fiesta-style lobby plaza"
+        alt: "A chaser slapping a runner with a comic PAK! burst",
+        caption: "A catch lands with a PAK! slap"
       },
       {
         src: "assets/images/bente-uno-3.jpg",
-        alt: "Aerial view of the Barangay map",
-        caption: "Barangay: eskinitas, sari-sari stores, and a basketball court"
+        alt: "Aerial view of the Purok 7 lobby plaza",
+        caption: "The Purok 7 lobby, with the counting circle and stores"
       },
       {
         src: "assets/images/bente-uno-4.jpg",
-        alt: "Aerial view of the School map",
-        caption: "School: classrooms, hallways, and a covered court"
+        alt: "Three vote cards with previews of School, Palengke, and Barangay",
+        caption: "Map voting with 3D previews"
       },
       {
         src: "assets/images/bente-uno-5.jpg",
-        alt: "Aerial view of the Subdivision map",
-        caption: "Subdivision: houses, gardens, and shortcuts between fences"
-      },
-      {
-        src: "assets/images/bente-uno-6.jpg",
-        alt: "Aerial view of the Perya map with a Ferris wheel and hedge maze",
-        caption: "Perya: rides, booths, and a hedge maze"
-      },
-      {
-        src: "assets/images/bente-uno-7.jpg",
-        alt: "Aerial view of the Construction Site map with a crane",
-        caption: "Construction Site: scaffolds, ramps, and unfinished floors"
-      },
-      {
-        src: "assets/images/bente-uno-8.jpg",
-        alt: "BENTE UNO in-game shop window with sample data",
-        caption: "Tindahan, the cosmetics shop (sample data)"
+        alt: "In-game store with items and an avatar preview",
+        caption: "Aling Nena's Store, where cosmetics can be tried on"
       }
     ]
   },
@@ -72,50 +59,35 @@ const PROJECTS = [
     title: "DTRLog",
     category: "web",
     description:
-      "Daily time record web tracker supporting compressed shift schedules, grace-period rules, weekly archiving, and PDF export.",
-    tech: ["Python", "FastAPI", "Neon PostgreSQL"],
+      "Cloud-synced daily time record for OJT students. It applies shift and grace-period rules, projects a completion date, handles holidays and batch entry, and exports supervisor-ready PDFs in five paper sizes.",
+    tech: ["Python", "FastAPI", "PostgreSQL", "Tailwind CSS"],
     liveUrl: "https://dtrlog.onrender.com",
     repoUrl: "https://github.com/Heavenly-Forged/DTRLog",
     images: [
       {
-        src: "assets/images/dtrlog-login.png",
-        alt: "DTRLog login page",
-        caption: "Login with your Google account and track your time-in/out"
+        src: "assets/images/dtrlog-1.jpg",
+        alt: "DTRLog landing page",
+        caption: "Landing page with Google sign-in"
       },
       {
-        src: "assets/images/dtrlog-dashboard.png",
-        alt: "DTRLog dashboard with time-in and time-out logs",
-        caption: "Time-in/out logs and shift tracking"
+        src: "assets/images/dtrlog-2.jpg",
+        alt: "DTRLog dashboard with an OJT progress bar and weekly logs",
+        caption: "Dashboard with OJT progress and estimated completion (sample data)"
       },
       {
-        src: "assets/images/dtrlog-profile.png",
-        alt: "DTRLog profile settings",
-        caption: "Set your shift schedule and grace period rules for accurate time tracking"
+        src: "assets/images/dtrlog-3.jpg",
+        alt: "DTRLog batch weekly entry form",
+        caption: "Log a whole week at once"
       },
       {
-        src: "assets/images/dtrlog-schedule.png",
-        alt: "DTRLog shift schedule settings",
-        caption: "Set your shift schedule and grace period rules for accurate time tracking"
+        src: "assets/images/dtrlog-4.jpg",
+        alt: "DTRLog schedule and holidays settings",
+        caption: "Working days, grace period, and holidays"
       },
       {
-        src: "assets/images/dtrlog-daily.png",
-        alt: "DTRLog daily log form",
-        caption: "Set your daily logs"
-      },
-      {
-        src: "assets/images/dtrlog-batch.png",
-        alt: "DTRLog weekly batch log form",
-        caption: "Set a week batch logs"
-      },
-      {
-        src: "assets/images/dtrlog-print.png",
-        alt: "DTRLog printable weekly report",
-        caption: "Print or save a pdf of your weekly logs"
-      },
-      {
-        src: "assets/images/dtrlog-track-weekly.png",
-        alt: "DTRLog weekly log tracker",
-        caption: "Track your weekly logs"
+        src: "assets/images/dtrlog-5.jpg",
+        alt: "DTRLog PDF export options",
+        caption: "PDF export with paper size, signatures, and week selection"
       }
     ]
   },
@@ -124,20 +96,35 @@ const PROJECTS = [
     title: "Carpeso",
     category: "web",
     description:
-      "Automotive e-commerce platform featuring role-based access control, JWT authentication, and inventory management.",
-    tech: ["React", "Spring Boot", "PostgreSQL"],
+      "Vehicle and parts dealership platform, rebuilt from the ground up. Customers reserve vehicles, book test drives, and track each purchase, while staff run sales, inventory, accounting, and HR with role-based access and audit logs.",
+    tech: ["React", "FastAPI", "PostgreSQL", "Tailwind CSS"],
     liveUrl: "https://carpeso-automotive.vercel.app",
-    repoUrl: "https://github.com/Heavenly-Forged",
+    repoUrl: "https://github.com/Heavenly-Forged/carpeso-platform",
     images: [
       {
-        src: "assets/images/carpeso-1.png",
-        alt: "Carpeso sign-in page",
-        caption: "Sign-in page"
+        src: "assets/images/carpeso-1.jpg",
+        alt: "Carpeso home page",
+        caption: "Home page of the rebuilt showroom"
       },
       {
-        src: "assets/images/carpeso-2.png",
-        alt: "Carpeso landing page with a featured vehicle",
-        caption: "Landing page with featured vehicles"
+        src: "assets/images/carpeso-2.jpg",
+        alt: "Carpeso vehicle catalog with filters",
+        caption: "Vehicle catalog with type and condition filters"
+      },
+      {
+        src: "assets/images/carpeso-3.jpg",
+        alt: "Carpeso customer garage showing a reservation and its progress",
+        caption: "My Garage: reservation, payments, and purchase progress (sample data)"
+      },
+      {
+        src: "assets/images/carpeso-4.jpg",
+        alt: "Carpeso staff table of vehicle reservations",
+        caption: "Sales portal for reservations and appointments (sample data)"
+      },
+      {
+        src: "assets/images/carpeso-5.jpg",
+        alt: "Carpeso accounting page with totals and payment proofs",
+        caption: "Accounting: payment verification, invoices, and ledger (sample data)"
       }
     ]
   },
@@ -182,6 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initProjectFilters();
   initProjectGallery();
   initMobileProfileModal();
+  initPortraitFlip();
   initCopyEmail();
 });
 
@@ -275,7 +263,7 @@ function renderProjects() {
     article.appendChild(contentBox);
 
     const links = [
-      ["Live Site", project.liveUrl],
+      [project.liveLabel || "Live Site", project.liveUrl],
       ["Source Code", project.repoUrl]
     ].filter(([, url]) => url);
 
@@ -547,4 +535,30 @@ function initSubnetCalculator() {
   form.addEventListener("submit", (event) => event.preventDefault());
   form.addEventListener("input", update);
   update();
+}
+
+/* 9. Portrait flip: hover with a mouse, tap on touch, Enter or Space on a keyboard */
+function initPortraitFlip() {
+  document.querySelectorAll(".flip").forEach((button) => {
+    const [photo, drawing] = button.querySelectorAll("img");
+
+    function setFlipped(flipped) {
+      button.setAttribute("aria-pressed", String(flipped));
+      photo.setAttribute("aria-hidden", String(flipped));
+      drawing.setAttribute("aria-hidden", String(!flipped));
+    }
+
+    let hovering = false;
+    button.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") return;
+      hovering = true;
+      setFlipped(true);
+    });
+    button.addEventListener("pointerleave", () => {
+      if (hovering) setFlipped(false);
+      hovering = false;
+    });
+    button.addEventListener("click", () => setFlipped(button.getAttribute("aria-pressed") !== "true"));
+    setFlipped(false);
+  });
 }

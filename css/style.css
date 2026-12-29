@@ -6,7 +6,7 @@
   --bg-surface: #FFFFFF;
   --ink-primary: #181818;
   --ink-muted: #555555;
-  --border-width: 1.5px;
+  --border-width: 2px;
   --shadow-offset: 4px;
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
   color-scheme: light;
@@ -71,8 +71,8 @@ footer {
 }
 
 main section {
-  padding-block: 3.5rem;
-  border-top: var(--border-width) solid var(--ink-primary);
+  position: relative;
+  padding-block: 4rem;
 }
 
 h1, h2, h3 {
@@ -94,7 +94,6 @@ header {
   top: 0;
   z-index: 100;
   background-color: var(--bg-paper);
-  border-bottom: var(--border-width) solid var(--ink-primary);
 }
 
 header nav {
@@ -176,6 +175,7 @@ dialog .gallery-controls a {
   box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
   padding: 0.55rem 1.05rem;
   cursor: pointer;
+  border-radius: 155px 10px 125px 10px / 10px 125px 10px 155px;
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
 }
 
@@ -232,7 +232,6 @@ main menu a.is-primary {
    6. Hero Section
    ========================================================= */
 #hero {
-  border-top: none;
   padding-block: 2.5rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -279,8 +278,9 @@ main menu a.is-primary {
   #hero {
     grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
     column-gap: 2.5rem;
+    grid-template-rows: 1fr auto auto;
     row-gap: 1.5rem;
-    padding-block: 4.25rem;
+    padding-block: 0 4.25rem;
   }
 
   #hero hgroup,
@@ -289,23 +289,25 @@ main menu a.is-primary {
     grid-column: 1;
   }
 
+  #hero hgroup {
+    align-self: end;
+    padding-top: 3rem;
+  }
+
+  #hero menu {
+    align-self: start;
+  }
+
   #hero figure {
     display: block;
     grid-column: 2;
     grid-row: 1 / 4;
     justify-self: end;
-    align-self: center;
-    border: var(--border-width) solid var(--ink-primary);
-    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
-    background-color: var(--bg-surface);
-    padding: 0.65rem;
+    align-self: start;
+    width: 100%;
     max-width: 340px;
-  }
-
-  #hero img {
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    object-position: top;
+    margin-top: 7.5rem;
+    padding: 1.1rem;
   }
 }
 
@@ -360,8 +362,7 @@ dd {
 .skill-table,
 #subnet-calc,
 .cert-grid {
-  border: var(--border-width) solid var(--ink-primary);
-  background-color: var(--bg-surface);
+  padding: 0.5rem;
 }
 
 .skill-table article,
@@ -392,8 +393,7 @@ dd {
 
 #subnet-calc {
   margin-top: 1.75rem;
-  padding: 1.35rem;
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
+  padding: 1.6rem;
 }
 
 .calc-head p {
@@ -540,8 +540,8 @@ dd {
    8. Projects Filter & Cards Grid
    ========================================================= */
 #projects fieldset {
-  border: var(--border-width) solid var(--ink-primary);
-  padding: 0.75rem 1rem;
+  border: none;
+  padding: 0.35rem 0 0.5rem;
   margin-bottom: 1.5rem;
   display: flex;
   flex-wrap: wrap;
@@ -549,7 +549,7 @@ dd {
 }
 
 #projects legend {
-  padding-inline: 0.4rem;
+  padding-inline: 0;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink-muted);
@@ -580,9 +580,6 @@ dd {
 }
 
 #projects-grid article {
-  background-color: var(--bg-surface);
-  border: var(--border-width) solid var(--ink-primary);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink-primary);
   padding: 1.15rem;
   display: flex;
   flex-direction: column;
@@ -818,11 +815,176 @@ dialog::backdrop {
 }
 
 footer {
-  border-top: var(--border-width) solid var(--ink-primary);
   padding-block: 1.75rem;
   font-size: 0.88rem;
   color: var(--ink-muted);
   text-align: center;
+}
+
+/* =========================================================
+   10b. Hand-inked Layer (borders, rules, portrait, room art)
+   ========================================================= */
+.ink-filters {
+  position: absolute;
+}
+
+/* Panels: a thick outer line and a thin inner one, like drawn wall moulding.
+   Only the empty pseudo-elements are filtered, so text stays sharp. */
+.skill-table,
+#subnet-calc,
+.cert-grid,
+#projects-grid article,
+#hero figure {
+  position: relative;
+  isolation: isolate;
+}
+
+.skill-table::before,
+#subnet-calc::before,
+.cert-grid::before,
+#projects-grid article::before,
+#hero figure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--bg-surface);
+  border: 3px solid var(--ink-primary);
+  outline: 1.5px solid var(--ink-primary);
+  outline-offset: -10px;
+  filter: url(#ink);
+}
+
+#projects-grid article::before {
+  box-shadow: 5px 5px 0 var(--ink-primary);
+  outline: none;
+}
+
+/* Rules between sections: a drawn skirting line. */
+header::after,
+main section + section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  border-top: 2.5px solid var(--ink-primary);
+  border-bottom: 1.5px solid var(--ink-primary);
+  filter: url(#ink-line);
+  pointer-events: none;
+}
+
+header::after {
+  top: 100%;
+  background-color: var(--bg-paper);
+}
+
+main section + section::before {
+  top: 0;
+}
+
+/* Portrait flip */
+.flip {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  perspective: 1100px;
+}
+
+.flip:hover,
+.flip:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.flip-card {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.flip-card img {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 1;
+  object-fit: cover;
+  backface-visibility: hidden;
+}
+
+.flip-card img:last-child,
+.flip[aria-pressed="true"] .flip-card {
+  transform: rotateY(180deg);
+}
+
+/* Pendant lamp over the portrait. It switches on in dark mode. */
+.lamp {
+  position: absolute;
+  left: 50%;
+  top: -7.6rem;
+  width: 8.6rem;
+  overflow: visible;
+  transform: translateX(-50%);
+  pointer-events: none;
+  fill: none;
+  stroke: var(--ink-primary);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.lamp-shade {
+  fill: var(--bg-surface);
+}
+
+.lamp-glow {
+  fill: #F2F0EA;
+  stroke: none;
+  opacity: 0;
+}
+
+[data-theme="dark"] .lamp-glow {
+  opacity: 0.09;
+}
+
+/* Potted plant and herringbone floor close the page like the end of a room. */
+#contact {
+  padding-bottom: 5rem;
+}
+
+.plant {
+  display: none;
+}
+
+.floor {
+  height: clamp(110px, 15vw, 230px);
+  border-top: 3px solid var(--ink-primary);
+  background-color: var(--ink-primary);
+  mask: url("../assets/ink/floor.svg") center bottom / cover no-repeat;
+}
+
+[data-theme="dark"] .plant {
+  filter: invert(0.93);
+}
+
+@media (min-width: 768px) {
+  #contact {
+    min-height: 23rem;
+  }
+
+  .plant {
+    display: block;
+    position: absolute;
+    right: 2.5rem;
+    bottom: -1.6rem;
+    z-index: 1;
+    width: auto;
+    height: 21rem;
+    pointer-events: none;
+  }
 }
 
 /* =========================================================
